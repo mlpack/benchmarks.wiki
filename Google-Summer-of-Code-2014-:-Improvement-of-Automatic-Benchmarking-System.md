@@ -14,3 +14,13 @@ This repository was created by Marcus Edel aiming to compare the performance of 
 * Developed a **visualization framework** to plot the metric values for all libraries as a grouped chart
 * Added a **Sortable table** implementation to sort library performance on the basis of any metric value
 
+# Metrics Implemented
+The following performance metrics were implemented during the Summer of 2014 -
+* **Accuracy** -
+* **Precision** -
+* **Recall** -
+* **F Measure** -
+* **Lift** -
+* **Matthews Correlation Coefficient** -
+* **Mean Squared Error** -
+* **Mean Predictive Information** -
