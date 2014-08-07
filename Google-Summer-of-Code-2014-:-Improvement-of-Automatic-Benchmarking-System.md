@@ -24,3 +24,13 @@ The following performance metrics were implemented during the Summer of 2014 -
 * **Matthews Correlation Coefficient** -
 * **Mean Squared Error** -
 * **Mean Predictive Information** -
+
+# The Bootstrapping Framework
+
+# Changes in the benchmarking API/Interface
+
+# Updated structure of the config file
+
+# How to add new metrics?
+
+# How to integrate a new metric with libraries?
