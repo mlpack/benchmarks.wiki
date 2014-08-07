@@ -4,12 +4,12 @@ This wiki describes in detail the new additions to the benchmarking system made 
 This repository was created by Marcus Edel aiming to compare the performance of various Machine Learning libraries over various classifiers. Until the start of GSoC 2014, we compared the libraries based on the run times of various algorithms/classifiers. But, since run-time was not a sufficient way to establish any benchmark, we came up with the following additions to the repository to make it more efficient, useful and unique in its own way:
 * Implemented some of the very widely used machine learning **performance metrics**
 * Integrated these metrics with various classifiers of the following libraries :
-* * Mlpack
-* * Scikit
-* * Shogun
-* * Weka
-* * Matlab
-* * Mlpy
+  * Mlpack
+  * Scikit
+  * Shogun
+  * Weka
+  * Matlab
+  * Mlpy
 * Implemented a **Bootstrapping framework** which can be used to directly compare performance of libraries
 * Developed a **visualization framework** to plot the metric values for all libraries as a grouped chart
 * Added a **Sortable table** implementation to sort library performance on the basis of any metric value
