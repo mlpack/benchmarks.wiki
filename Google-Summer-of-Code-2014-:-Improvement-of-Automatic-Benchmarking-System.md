@@ -31,10 +31,11 @@ The Bootstrapping framework is the star addition to the benchmarking system duri
 To rank the classifiers, we represent the bootstrapping results in a **tabular form** as well as in the form of **grouped bar charts**. This table can then be sorted based on any metric value just by a click on a metric column header! The ranks so obtained give a fair picture of the overall performance of a method.
 
 # Changes in the benchmarking API/Interface
-Two important changes were made to the config file structure to integrate it with the two new tasks added to the benchmarking system -
+Three important changes were made to the config file structure to integrate it with the two new tasks added to the benchmarking system -
 * The **metrics** task - This task is created to parse the config file, iterate over all libraries and calculate all the metrics for the libraries and the method. The metrics are returned as a dictionary of dictionaries with key as the method name and the value as the dictionary with all the metric values corresponding to each library contained in sub-dictionaries. 
 * The **bootstrap** task - This task is created to retrieve the metric values from the database, perform the bootstrap analysis and create the graphical and tabular visualizations.
-_(See the new structure of the config file below)_
+_(See the new structure of the config file in the next section)_
+* The old **method** task was modified to a new **timing** task to keep the run-time based calculations separate from the metrics.
 
 # Updated structure of the config file
 For the older config file status, refer - [Automatic Benchmark Wiki Mlpack Trac](http://www.mlpack.org/trac/wiki/AutomaticBenchmark). 
@@ -85,3 +86,34 @@ Once the new metric definition is added, it is advisable to add a unit test for 
 ```
 For reference it is good to have a look at the corresponding files. And that's it! The new metric is implemented!
 # How to integrate a new metric with libraries?
+After implementing the new metric, you might want to integrate it with one of the methods/classifiers of a particular library. It is an easy task but requires some understanding of the existing code and the additions required to make. Some of the **generic** steps that must be followed are listed below -
+* First of all, open the method file and see if the metrics definitions path has been imported in the method file or not. If it is already there, well and good; otherwise add the following lines to the file -
+```
+#Import the metrics definitions path.
+metrics_folder = os.path.realpath(os.path.abspath(os.path.join(
+  os.path.split(inspect.getfile(inspect.currentframe()))[0], "../metrics")))
+if metrics_folder not in sys.path:
+  sys.path.insert(0, metrics_folder)  
+
+```
+* The next step is the most important one. See if the **RunMetrics(..)** method has been implemented in the file. If it is there it will look like this -
+```
+  def RunMetrics(self, options):
+    if len(self.dataset) >= 3:
+      # Check if we need to build and run the model.
+      # Possibly some checks here
+      # Code to get test data and predicted labels data here.
+      # Some confusion matrix creation here.
+      AvgAcc = Metrics.AverageAccuracy(confusionMatrix)
+      # Other metrics calculated here like the above one.
+      metrics_dict = {}
+      metrics_dict['Avg Accuracy'] = AvgAcc
+      # Other metrics added to dictionary like the above one.
+      return metrics_dict
+    else:
+      # Some error message here.
+```
+You just need to add two lines here. One to calculate your metric value (just like AvgAcc) and the other to add the value to the dictionary as shown in the code snippet above. However, if the **RunMetrics(..)** function **has not been implemented**, you need to add the complete function with all the other metrics and the new metric just as shown in the above snippet.
+* Next, see if there is a **RunTiming(..)** function in the method file. If it is there, then you are almost done. If not, look for **RunMethod(..)** function. It will certainly be there. Just rename the function to **RunTiming(..)**.
+* These generic steps will be followed every time a new metric has to be integrated with a method of any library. After these, mostly we need to debug the errors and make changes accordingly. It should not be a great ordeal to get the metric working once the above steps are done. Moreover, **it is always a good idea to look at the already integrated methods for reference.**
+
