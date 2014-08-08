@@ -37,7 +37,7 @@ Two important changes were made to the config file structure to integrate it wit
 
 For the older config file status, refer - [Automatic Benchmark Wiki Mlpack Trac](http://www.mlpack.org/trac/wiki/AutomaticBenchmark)
 The new configuration file with both the new tasks should look something like this -
-`
+'''
 # Block for general settings.
 library: general
 settings:
@@ -58,7 +58,7 @@ methods:
         datasets:
             - files: [ ['datasets/iris_train.csv', 'datasets/iris_test.csv', 'datasets/iris_labels.csv'] ]
 
-`
+'''
 
 # Updated structure of the config file
 
