@@ -54,7 +54,7 @@ settings:
 library: scikit
 methods:
     PERCEPTRON:
-        run: ['timing, 'metrics', 'bootstrap']
+        run: ['timing, 'metric', 'bootstrap']
         iteration: 1
         script: methods/scikit/perceptron.py
         format: [csv, txt]
