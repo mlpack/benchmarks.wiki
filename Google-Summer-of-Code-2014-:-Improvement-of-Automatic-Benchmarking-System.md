@@ -32,10 +32,11 @@ To rank the classifiers, we represent the bootstrapping results in a **tabular f
 
 # Changes in the benchmarking API/Interface
 Two important changes were made to the config file structure to integrate it with the two new tasks added to the benchmarking system -
-* The **metrics** task
-* The **bootstrap** task
+* The **metrics** task - 
+* The **bootstrap** task - 
 
-For the older config file status, refer - [Automatic Benchmark Wiki Mlpack Trac](http://www.mlpack.org/trac/wiki/AutomaticBenchmark)
+# Updated structure of the config file
+For the older config file status, refer - [Automatic Benchmark Wiki Mlpack Trac](http://www.mlpack.org/trac/wiki/AutomaticBenchmark). 
 The new configuration file with both the new tasks should look something like this -
 ```
 # Block for general settings.
@@ -59,8 +60,7 @@ methods:
             - files: [ ['datasets/iris_train.csv', 'datasets/iris_test.csv', 'datasets/iris_labels.csv'] ]
 
 ```
-
-# Updated structure of the config file
+The above configuration file includes the new tasks to **calculate the metics**, and two perform the **bootstrap analysis** using the tables created in the database.
 
 # How to add new metrics?
 
