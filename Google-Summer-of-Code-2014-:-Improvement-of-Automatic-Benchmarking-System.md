@@ -64,5 +64,24 @@ methods:
 The above configuration file includes the new tasks to **calculate the metics**, and two perform the **bootstrap analysis** using the tables created in the database.
 
 # How to add new metrics?
-
+Adding new metrics to the benchmarking system is really easy! All we need to do is add the new metric definition to the Metrics class in **_methods/metrics/definitions.py_** as a **static method**. Here is a glimpse -
+```
+  '''
+  @param param1_name - param1 description
+  @param param2_name - param2 description
+  Description of the new metric comes here.
+  '''
+  @staticmethod
+  def NewMetricName(param1_name, param2_name):
+    //Metric definition comes here. 
+```
+Once the new metric definition is added, it is advisable to add a unit test for the metric too. To add unit tests implement a small test method in **_tests/metrics_unit_test.py_** in the **Metrics_Test** class as shown below -
+```
+  '''
+  Test for the NewMetric metric
+  '''
+  def test_NewMetric(self):
+    //Add the test here.
+```
+For reference it is good to have a look at the corresponding files. And that's it! The new metric is implemented!
 # How to integrate a new metric with libraries?
