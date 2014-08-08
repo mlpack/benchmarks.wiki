@@ -32,7 +32,7 @@ To rank the classifiers, we represent the bootstrapping results in a **tabular f
 
 # Changes in the benchmarking API/Interface
 Two important changes were made to the config file structure to integrate it with the two new tasks added to the benchmarking system -
-* The **metrics** task - 
+* The **metrics** task - This task is created to parse the config file, iterate over all libraries and calculate all the metrics for the libraries and the method. The metrics are returned as a dictionary of dictionaries with key as the method name and the value as the dictionary with all the metric values corresponding to each library contained in sub-dictionaries. 
 * The **bootstrap** task - 
 
 # Updated structure of the config file
