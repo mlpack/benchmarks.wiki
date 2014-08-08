@@ -35,7 +35,7 @@ Two important changes were made to the config file structure to integrate it wit
 * The **metrics** task
 * The **bootstrap** task
 
-For the older config file status, refer - http://www.mlpack.org/trac/wiki/AutomaticBenchmark
+For the older config file status, refer - [Automatic Benchmark Wiki Mlpack Trac](http://www.mlpack.org/trac/wiki/AutomaticBenchmark)
 The new configuration file with both the new tasks should look something like this -
 `
 # Block for general settings.
