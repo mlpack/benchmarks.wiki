@@ -28,6 +28,8 @@ The following performance metrics were implemented during the Summer of 2014 -
 # The Bootstrapping Framework
 The Bootstrapping framework is the star addition to the benchmarking system during GSoC 2014. The performance of various classifiers depends on the problems/datasets selected. To uniformly compare and rank classifiers and to normalize this process, we implemented the bootstrap analysis. We randomly select a bootstrap sample (sampling with replacement) from the available problems/datasets. For this bootstrap sample of problems and the implemented metrics we rank the classifiers by mean performance across the sampled problems and metrics. This bootstrap sampling is repeated 100 times. We then take the average metric values for these 100 different values yielding a potentially significant rankings of the learning methods.
 
+To rank the classifiers, we represent the bootstrapping results in a tabular form. This table can then be sorted based on any metric value just by a click on a metric column header! The ranks so obtained give a fair picture of the overall performance of a method.
+
 # Changes in the benchmarking API/Interface
 
 # Updated structure of the config file
