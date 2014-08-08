@@ -31,6 +31,34 @@ The Bootstrapping framework is the star addition to the benchmarking system duri
 To rank the classifiers, we represent the bootstrapping results in a **tabular form** as well as in the form of **grouped bar charts**. This table can then be sorted based on any metric value just by a click on a metric column header! The ranks so obtained give a fair picture of the overall performance of a method.
 
 # Changes in the benchmarking API/Interface
+Two important changes were made to the config file structure to integrate it with the two new tasks added to the benchmarking system -
+* The **metrics** task
+* The **bootstrap** task
+
+For the older config file status, refer - http://www.mlpack.org/trac/wiki/AutomaticBenchmark
+The new configuration file with both the new tasks should look something like this -
+`
+# Block for general settings.
+library: general
+settings:
+    # Time until a timeout in seconds.
+    timeout: 9000
+    database: 'reports/benchmark.db'
+    keepReports: 20
+---
+# MLPACK:
+# A Scalable C++  Machine Learning Library
+library: scikit
+methods:
+    PERCEPTRON:
+        run: ['timing, 'metrics', 'bootstrap']
+        iteration: 1
+        script: methods/scikit/perceptron.py
+        format: [csv, txt]
+        datasets:
+            - files: [ ['datasets/iris_train.csv', 'datasets/iris_test.csv', 'datasets/iris_labels.csv'] ]
+
+`
 
 # Updated structure of the config file
 
