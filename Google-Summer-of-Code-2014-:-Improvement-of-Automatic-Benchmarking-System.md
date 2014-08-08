@@ -16,16 +16,17 @@ This repository was created by Marcus Edel aiming to compare the performance of 
 
 # Metrics Implemented
 The following performance metrics were implemented during the Summer of 2014 -
-* **Accuracy** -
-* **Precision** -
-* **Recall** -
-* **F Measure** -
-* **Lift** -
-* **Matthews Correlation Coefficient** -
-* **Mean Squared Error** -
-* **Mean Predictive Information** -
+* **Accuracy** -  The accuracy of a measurement system is the degree of closeness of measurements of a quantity to that quantity's actual (true) value. This gives a fair idea of how well the classifier is predicting classes. 
+* **Precision** - Precision (also called positive predictive value) is the fraction of retrieved instances that are relevant. In other words, it is the ratio of the actually true predictions to the total true predictions.
+* **Recall** - Recall (also known as sensitivity) is the fraction of relevant instances that are retrieved.
+* **F Measure** - It is the metric which combines both precision and recall. The F measure can be interpreted as a weighted average of the precision and recall, where an F score reaches its best value at 1 and worst score at 0.
+* **Lift** - Lift is a measure of the effectiveness of a classification model calculated as the ratio between the results obtained with and without the model. A good classifier will generally give us a high lift.
+* **Matthews Correlation Coefficient** - The MCC is in essence a correlation coefficient between the observed and predicted binary classifications; it returns a value between −1 and +1. A coefficient of +1 represents a perfect prediction, 0 no better than random prediction and −1 indicates total disagreement between prediction and observation.
+* **Mean Squared Error** - The mean squared error (MSE) of an estimator measures the average of the squares of the "errors", that is, the difference between the estimator and what is estimated. MSE is a risk function, corresponding to the expected value of the squared error loss or quadratic loss
+* **Mean Predictive Information** - It is a metric closely related to cross entropy or the negative log likelihood and is a fairly natural metric to test the performance of classifiers.
 
 # The Bootstrapping Framework
+
 
 # Changes in the benchmarking API/Interface
 
